@@ -1,0 +1,171 @@
+/* Lantern Harbor: deep-water navy table, amber lanterns, cream cards.
+   Type is sized for a 1024px-wide stage so HP, costs and card values stay
+   legible when a screenshot shrinks to thumbnail width. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0a1e33;
+  color: #f3ead8;
+}
+#sea { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .35; }
+body.shot * { animation: none !important; transition: none !important; }
+#app { position: relative; height: 100%; display: flex; justify-content: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.screen {
+  width: min(1024px, 100vw); height: 100%; max-height: 100vh;
+  display: flex; flex-direction: column; padding: 10px 18px 8px;
+  animation: screen-in .35s ease both;
+}
+@keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- title ---------- */
+.title-screen { align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.title-lanterns { display: flex; align-items: flex-end; gap: 14px; filter: drop-shadow(0 0 18px #ff9a2e88); }
+.game-title {
+  font-size: 74px; line-height: 1; white-space: nowrap; letter-spacing: 4px; font-weight: 900;
+  color: #ffd98a; text-shadow: 0 0 34px #ff9a2e66, 0 4px 0 #7a4a08;
+}
+.tagline { font-size: 21px; color: #bcd6ea; }
+.title-cards { display: flex; gap: 14px; margin: 6px 0 2px; }
+.title-cards .card { transform: rotate(-3deg); }
+.title-cards .card:nth-child(2) { transform: translateY(-10px); }
+.title-cards .card:nth-child(3) { transform: rotate(3deg); }
+.howto { font-size: 17px; line-height: 1.45; max-width: 760px; color: #e8ddc4; }
+.howto b, .controls b { color: #ffd98a; }
+.big-button {
+  font-size: 26px; font-weight: 800; color: #2a1802; border: 0; border-radius: 14px;
+  padding: 14px 42px; background: #f0a832;
+  box-shadow: 0 6px 0 #8a5a0c, 0 12px 28px #0009; transition: transform .12s;
+}
+.big-button:hover { transform: translateY(-2px) scale(1.02); }
+.controls { font-size: 15px; color: #93b4cc; }
+
+/* ---------- table ---------- */
+.topbar { display: flex; align-items: center; gap: 14px; padding-bottom: 6px; }
+.brand { font-size: 30px; font-weight: 900; letter-spacing: 2px; color: #ffd98a; display: flex; align-items: center; gap: 8px; }
+.round-chip, .score-chip {
+  font-size: 19px; font-weight: 800; background: #ffffff1c; border: 2px solid #ffffff33;
+  padding: 3px 14px; border-radius: 999px;
+}
+.score-chip { margin-left: auto; color: #ffd98a; }
+.mini-button {
+  font-size: 20px; width: 40px; height: 40px; border-radius: 10px; border: 2px solid #ffffff33;
+  background: #ffffff14; color: #f3ead8;
+}
+.keeper-row, .player-row { display: flex; gap: 16px; align-items: stretch; }
+.keeper-panel, .player-panel {
+  width: 300px; flex: none; background: #0d2740cc; border: 2px solid #2b587f;
+  border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 7px;
+}
+.keeper-face { display: none; }
+.hp-line { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.hp-name { font-size: 17px; font-weight: 900; letter-spacing: 1px; }
+.hp-num { font-size: 26px; font-weight: 900; color: #ffdf9e; }
+.shield-chip { font-size: 16px; font-weight: 800; color: #9fd3ff; background: #1d6fb855; padding: 1px 8px; border-radius: 999px; }
+.hp-track { height: 16px; border-radius: 8px; background: #00000066; border: 1px solid #ffffff44; overflow: hidden; }
+.hp-fill { height: 100%; background: #57c84d; transition: width .45s ease; }
+.hp-fill.low { background: #d93a2e; }
+.intent { font-size: 18px; color: #ffd9a8; background: #7a4a0833; border: 1px dashed #f0a83288; border-radius: 10px; padding: 5px 10px; }
+.intent small { display: block; font-size: 14px; color: #c9d9e8; }
+.keeper-hand { display: flex; gap: 10px; align-items: center; flex: 1; justify-content: center; }
+.card-back {
+  width: 86px; height: 124px; border-radius: 12px; border: 3px solid #d9b36a;
+  background: repeating-linear-gradient(45deg, #173d5e 0 10px, #102c46 10px 20px);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px #000a; transform: rotate(-2deg);
+}
+.card-back:nth-child(even) { transform: rotate(2deg) translateY(4px); }
+.back-lantern { background: #0a1e33; border-radius: 50%; padding: 10px; display: flex; }
+.middle-row { display: flex; gap: 16px; align-items: center; padding: 6px 0; }
+.last-played { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 150px; flex: none; }
+.last-played span { font-size: 14px; font-weight: 700; color: #bcd6ea; text-transform: uppercase; letter-spacing: 1px; }
+.last-played.empty { color: #7d9bb5; font-size: 15px; border: 2px dashed #2b587f; border-radius: 14px; padding: 34px 8px; text-align: center; }
+.log-box { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.log { font-size: 21px; font-weight: 700; color: #fff3d6; min-height: 30px; }
+.lantern-meter { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; color: #c9d9e8; }
+.lamp { display: flex; background: #0d2740; border: 2px solid #2b587f; border-radius: 50%; padding: 4px; }
+.lamp.lit { border-color: #f0a832; box-shadow: 0 0 14px #ff9a2e99; }
+.end-turn {
+  flex: none; font-size: 23px; font-weight: 900; color: #2a1802; border: 0; border-radius: 14px;
+  padding: 20px 26px; background: #f0a832;
+  box-shadow: 0 6px 0 #8a5a0c, 0 12px 24px #0009; transition: transform .12s;
+}
+.end-turn:hover:not(:disabled) { transform: translateY(-2px); }
+.end-turn:disabled { filter: grayscale(.7) brightness(.75); cursor: wait; }
+.energy { display: flex; align-items: center; gap: 6px; }
+.energy-label { font-size: 24px; font-weight: 900; color: #ffe08a; }
+.pip { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #f0a832; background: transparent; }
+.pip.on { background: radial-gradient(circle at 35% 35%, #fff3c4, #f0a832); box-shadow: 0 0 10px #ff9a2eaa; }
+.deck-count { font-size: 15px; color: #93b4cc; font-weight: 700; }
+.hand { display: flex; gap: 12px; flex: 1; justify-content: center; align-items: flex-end; }
+.hint { text-align: center; font-size: 15px; color: #93b4cc; padding-top: 6px; font-weight: 600; }
+
+/* ---------- cards ---------- */
+.card {
+  position: relative; width: 134px; height: 196px; flex: none; border-radius: 14px;
+  border: 4px solid var(--suit-dark); color: #241a0c; text-align: center;
+  background: #fff3d6;
+  box-shadow: 0 8px 18px #000b; padding: 8px 6px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s;
+  animation: deal-in .4s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes deal-in { from { opacity: 0; transform: translateY(46px) rotate(4deg); } to { opacity: 1; } }
+.card.playable:hover, .card.playable:focus-visible {
+  transform: translateY(-18px) scale(1.05); box-shadow: 0 20px 34px #000c, 0 0 0 3px #ffd98a;
+  outline: none; z-index: 2;
+}
+.card.unplayable { filter: grayscale(.55) brightness(.82); cursor: not-allowed; }
+.card-cost {
+  position: absolute; top: -12px; left: -12px; width: 46px; height: 46px; border-radius: 50%;
+  background: #f5b93f;
+  border: 3px solid #8a5a0c; font-size: 28px; font-weight: 900; color: #4a2c02;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px #0009;
+}
+.card-key {
+  position: absolute; top: 6px; right: 8px; font-size: 15px; font-weight: 900; color: #fff;
+  background: var(--suit); border-radius: 6px; padding: 0 7px;
+}
+.card-art { margin-top: 2px; background: #ffffff88; border-radius: 50%; padding: 4px; display: flex; }
+.card-value { font-size: 42px; font-weight: 900; line-height: 1; color: var(--suit-dark); }
+.card-name { font-size: 17px; font-weight: 900; line-height: 1.1; }
+.card-text { font-size: 14px; font-weight: 600; color: #5a4630; line-height: 1.15; }
+.card-suit {
+  margin-top: auto; font-size: 13px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+  color: #fff; background: var(--suit); border-radius: 999px; padding: 2px 14px;
+}
+.card-small { width: 126px; height: 178px; }
+.card-small .card-value { font-size: 38px; }
+.card-small .card-name { font-size: 16px; }
+
+/* ---------- end screens ---------- */
+.end-screen { align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.end-lanterns { filter: drop-shadow(0 0 26px #ff9a2e99); }
+.end-screen.lost .end-lanterns { filter: none; opacity: .6; }
+.end-title { font-size: 76px; font-weight: 900; letter-spacing: 2px; }
+.end-screen.won .end-title { color: #ffd98a; text-shadow: 0 0 34px #ff9a2e77; }
+.end-screen.lost .end-title { color: #a9bfd2; }
+.end-line { font-size: 21px; color: #d9e6f2; max-width: 680px; line-height: 1.45; }
+.end-stats { display: flex; gap: 14px; margin: 8px 0; }
+.end-stats div {
+  background: #0d2740cc; border: 2px solid #2b587f; border-radius: 14px;
+  padding: 12px 20px; display: flex; flex-direction: column;
+}
+.end-stats b { font-size: 34px; color: #ffd98a; }
+.end-stats span { font-size: 14px; font-weight: 700; color: #bcd6ea; text-transform: uppercase; letter-spacing: 1px; }
+@media (max-height: 700px) {
+  .card { width: 132px; height: 198px; } .card-value { font-size: 40px; }
+  .card-small { width: 124px; height: 180px; }
+  .keeper-face { display: none; } .game-title { font-size: 62px; }
+  .title-screen { gap: 5px; } .howto { font-size: 16px; }
+  .big-button { font-size: 23px; padding: 11px 36px; }
+}
+
+.player-panel { width: 262px; }
+.hand { gap: 10px; }
+.last-chip { display:flex; align-items:center; gap:10px; background:#fff3d6; color:#241a0c; border:3px solid #d9b36a; border-radius:14px; padding:10px 14px; font-size:19px; font-weight:800; }
+.last-chip b { font-size:34px; }
+.last-wrap { width:230px; flex:none; display:flex; flex-direction:column; gap:3px; align-items:flex-start; }
+.last-wrap>span { font-size:13px; font-weight:800; color:#bcd6ea; text-transform:uppercase; letter-spacing:1px; }
